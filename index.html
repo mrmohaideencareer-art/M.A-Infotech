@@ -42,6 +42,7 @@
             height: 100%;
             z-index: -1;
             opacity: 0.45;
+            pointer-events: none;
         }
 
         /* Navigation */
@@ -538,7 +539,7 @@
                     <li><i class="fas fa-check-circle"></i> Seamless integration with modern web & cloud tools</li>
                     <li><i class="fas fa-check-circle"></i> Built for speed, privacy, and high accuracy</li>
                 </ul>
-                <a href="#contact" class="btn-main">Request Early Access</a>
+                <button type="button" onclick="toggleMaWindow()" class="btn-main">Launch M.A AI Now</button>
             </div>
 
             <div class="ai-terminal">
@@ -670,42 +671,43 @@
             e.target.reset();
         }
     </script>
+
 <!-- M.A AI Ultra-Futuristic Signature Widget Start -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap');
 
   #ma-ai-launcher {
-    position: fixed;
-    bottom: 26px;
-    right: 26px;
-    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    padding: 14px 24px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    box-shadow: 0 0 25px rgba(59, 130, 246, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.3);
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    position: fixed !important;
+    bottom: 26px !important;
+    right: 26px !important;
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 999px !important;
+    padding: 14px 24px !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    letter-spacing: 0.5px !important;
+    cursor: pointer !important;
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.3) !important;
+    z-index: 2147483647 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   #ma-ai-launcher:hover {
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 0 35px rgba(139, 92, 246, 0.8);
+    transform: translateY(-3px) scale(1.04) !important;
+    box-shadow: 0 0 35px rgba(139, 92, 246, 0.8) !important;
   }
   .ma-pulse-dot {
-    width: 10px;
-    height: 10px;
-    background: #4ade80;
-    border-radius: 50%;
-    box-shadow: 0 0 10px #4ade80;
-    animation: maPulse 1.8s infinite;
+    width: 10px !important;
+    height: 10px !important;
+    background: #4ade80 !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 10px #4ade80 !important;
+    animation: maPulse 1.8s infinite !important;
   }
   @keyframes maPulse {
     0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
@@ -715,170 +717,163 @@
 
   #ma-ai-window {
     display: none;
-    position: fixed;
-    bottom: 92px;
-    right: 26px;
-    width: 380px;
-    max-width: calc(100vw - 40px);
-    height: 520px;
-    background: rgba(10, 15, 30, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    border-radius: 22px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(59, 130, 246, 0.2);
-    flex-direction: column;
-    overflow: hidden;
-    z-index: 99999;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    animation: maSlideUp 0.3s ease;
-  }
-  @keyframes maSlideUp {
-    from { opacity: 0; transform: translateY(18px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    position: fixed !important;
+    bottom: 92px !important;
+    right: 26px !important;
+    width: 380px !important;
+    max-width: calc(100vw - 40px) !important;
+    height: 520px !important;
+    background: rgba(10, 15, 30, 0.94) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(59, 130, 246, 0.25) !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    z-index: 2147483647 !important;
+    pointer-events: auto !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
   }
 
   #ma-ai-top {
-    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.95));
-    padding: 16px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.98), rgba(30, 27, 75, 0.98)) !important;
+    padding: 16px 18px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25) !important;
   }
   .ma-brand-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    background: linear-gradient(90deg, #38bdf8, #c084fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    background: linear-gradient(90deg, #38bdf8, #c084fc) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
   }
   .ma-brand-sub {
-    font-size: 11px;
-    color: #94a3b8;
-    display: block;
-    margin-top: 2px;
+    font-size: 11px !important;
+    color: #94a3b8 !important;
+    display: block !important;
+    margin-top: 2px !important;
   }
   #ma-ai-close-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: none;
-    color: #cbd5e1;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.2s;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: none !important;
+    color: #cbd5e1 !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    font-size: 18px !important;
+    cursor: pointer !important;
   }
-  #ma-ai-close-btn:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
 
   #ma-ai-feed {
-    flex: 1;
-    padding: 16px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    scrollbar-width: thin;
-    scrollbar-color: #334155 transparent;
+    flex: 1 !important;
+    padding: 16px !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
   }
   .ma-bubble-user {
-    align-self: flex-end;
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    color: #ffffff;
-    padding: 10px 14px;
-    border-radius: 16px 16px 4px 16px;
-    max-width: 82%;
-    font-size: 13.5px;
-    line-height: 1.5;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+    align-self: flex-end !important;
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    color: #ffffff !important;
+    padding: 10px 14px !important;
+    border-radius: 16px 16px 4px 16px !important;
+    max-width: 82% !important;
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
   }
   .ma-bubble-ai {
-    align-self: flex-start;
-    background: rgba(30, 41, 59, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    color: #f1f5f9;
-    padding: 11px 14px;
-    border-radius: 16px 16px 16px 4px;
-    max-width: 86%;
-    font-size: 13.5px;
-    line-height: 1.55;
-    white-space: pre-wrap;
+    align-self: flex-start !important;
+    background: rgba(30, 41, 59, 0.9) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    color: #f1f5f9 !important;
+    padding: 11px 14px !important;
+    border-radius: 16px 16px 16px 4px !important;
+    max-width: 86% !important;
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    white-space: pre-wrap !important;
   }
 
   #ma-quick-chips {
-    display: flex;
-    gap: 6px;
-    padding: 8px 14px;
-    overflow-x: auto;
-    background: rgba(15, 23, 42, 0.6);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex !important;
+    gap: 6px !important;
+    padding: 8px 14px !important;
+    overflow-x: auto !important;
+    background: rgba(15, 23, 42, 0.7) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
   }
   .ma-chip {
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #7dd3fc;
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 11.5px;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: 0.2s;
+    background: rgba(56, 189, 248, 0.15) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    color: #7dd3fc !important;
+    border-radius: 999px !important;
+    padding: 5px 11px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
   }
-  .ma-chip:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
 
   #ma-ai-controls {
-    display: flex;
-    align-items: center;
-    padding: 12px;
-    background: rgba(15, 23, 42, 0.95);
-    border-top: 1px solid rgba(56, 189, 248, 0.2);
-    gap: 8px;
+    display: flex !important;
+    align-items: center !important;
+    padding: 12px !important;
+    background: rgba(15, 23, 42, 0.98) !important;
+    border-top: 1px solid rgba(56, 189, 248, 0.25) !important;
+    gap: 8px !important;
+    position: relative !important;
+    z-index: 2147483647 !important;
   }
   #ma-ai-text {
-    flex: 1;
-    background: rgba(30, 41, 59, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    border-radius: 12px;
-    padding: 10px 13px;
-    color: #ffffff;
-    font-size: 13.5px;
-    outline: none;
+    flex: 1 !important;
+    background: #1e293b !important;
+    border: 1px solid #38bdf8 !important;
+    border-radius: 12px !important;
+    padding: 10px 13px !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    outline: none !important;
+    pointer-events: auto !important;
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
-  #ma-ai-text:focus { border-color: #38bdf8; }
   .ma-icon-btn {
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    color: #38bdf8;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.2s;
+    background: rgba(56, 189, 248, 0.15) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    color: #38bdf8 !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    font-size: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
-  .ma-icon-btn:hover { background: #38bdf8; color: #090d16; }
   #ma-ai-submit {
-    background: linear-gradient(135deg, #06b6d4, #6366f1);
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    padding: 0 16px;
-    height: 38px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
+    background: linear-gradient(135deg, #06b6d4, #6366f1) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0 16px !important;
+    height: 38px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
   }
 </style>
 
-<button id="ma-ai-launcher" onclick="toggleMaWindow()">
+<button type="button" id="ma-ai-launcher" onclick="toggleMaWindow()">
   <span class="ma-pulse-dot"></span>
   <span>M.A AI CORE</span>
 </button>
@@ -889,7 +884,7 @@
       <span class="ma-brand-title">✦ M.A AI INTELLIGENCE</span>
       <span class="ma-brand-sub">Powered by M.A Infotech Core • Protected</span>
     </div>
-    <button id="ma-ai-close-btn" onclick="toggleMaWindow()">×</button>
+    <button type="button" id="ma-ai-close-btn" onclick="toggleMaWindow()">×</button>
   </div>
 
   <div id="ma-ai-feed">
@@ -897,15 +892,15 @@
   </div>
 
   <div id="ma-quick-chips">
-    <button class="ma-chip" onclick="quickAsk('M.A Infotech Core பற்றிச் சொல்')">🚀 About M.A Infotech</button>
-    <button class="ma-chip" onclick="quickAsk('என் பிசினஸுக்கு ஒரு ஐடியா கொடு')">💡 Business Idea</button>
-    <button class="ma-chip" onclick="quickAsk('ஒரு Python கோட் எழுதிக் கொடு')">💻 Code Help</button>
+    <button type="button" class="ma-chip" onclick="quickAsk('Who is the founder of M.A Infotech Core?')">👑 Founder</button>
+    <button type="button" class="ma-chip" onclick="quickAsk('M.A Infotech Core பற்றிச் சொல்')">🚀 About M.A Infotech</button>
+    <button type="button" class="ma-chip" onclick="quickAsk('ஒரு Python கோட் எழுதிக் கொடு')">💻 Code Help</button>
   </div>
 
   <div id="ma-ai-controls">
-    <button class="ma-icon-btn" id="ma-mic-btn" onclick="startMaVoice()" title="Voice Input">🎙️</button>
-    <input type="text" id="ma-ai-text" placeholder="கேள்வியை டைப் செய்யவும் அல்லது பேசவும்..." onkeypress="if(event.key==='Enter') triggerMaChat()" />
-    <button id="ma-ai-submit" onclick="triggerMaChat()">Send</button>
+    <button type="button" class="ma-icon-btn" id="ma-mic-btn" onclick="startMaVoice()" title="Voice Input">🎙️</button>
+    <input type="text" id="ma-ai-text" placeholder="கேள்வியை டைப் செய்யவும்..." autocomplete="off" onkeydown="event.stopPropagation(); if(event.key==='Enter') triggerMaChat();" />
+    <button type="button" id="ma-ai-submit" onclick="triggerMaChat()">Send</button>
   </div>
 </div>
 
@@ -914,7 +909,16 @@
 
   function toggleMaWindow() {
     const win = document.getElementById("ma-ai-window");
-    win.style.display = win.style.display === "flex" ? "none" : "flex";
+    const isHidden = (win.style.display === "" || win.style.display === "none");
+    win.style.display = isHidden ? "flex" : "none";
+    if (isHidden) {
+      setTimeout(() => {
+        const inp = document.getElementById("ma-ai-text");
+        inp.removeAttribute("disabled");
+        inp.removeAttribute("readonly");
+        inp.focus();
+      }, 100);
+    }
   }
 
   function quickAsk(promptText) {
