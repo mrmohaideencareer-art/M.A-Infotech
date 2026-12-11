@@ -670,5 +670,308 @@
             e.target.reset();
         }
     </script>
+<!-- M.A AI Ultra-Futuristic Signature Widget Start -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap');
+
+  #ma-ai-launcher {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 14px 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.3);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #ma-ai-launcher:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 35px rgba(139, 92, 246, 0.8);
+  }
+  .ma-pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #4ade80;
+    animation: maPulse 1.8s infinite;
+  }
+  @keyframes maPulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+
+  #ma-ai-window {
+    display: none;
+    position: fixed;
+    bottom: 92px;
+    right: 26px;
+    width: 380px;
+    max-width: calc(100vw - 40px);
+    height: 520px;
+    background: rgba(10, 15, 30, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(59, 130, 246, 0.2);
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 99999;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    animation: maSlideUp 0.3s ease;
+  }
+  @keyframes maSlideUp {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  #ma-ai-top {
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.95));
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  }
+  .ma-brand-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    background: linear-gradient(90deg, #38bdf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ma-brand-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    display: block;
+    margin-top: 2px;
+  }
+  #ma-ai-close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #cbd5e1;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  #ma-ai-close-btn:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
+
+  #ma-ai-feed {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+  }
+  .ma-bubble-user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 16px 16px 4px 16px;
+    max-width: 82%;
+    font-size: 13.5px;
+    line-height: 1.5;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+  }
+  .ma-bubble-ai {
+    align-self: flex-start;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    color: #f1f5f9;
+    padding: 11px 14px;
+    border-radius: 16px 16px 16px 4px;
+    max-width: 86%;
+    font-size: 13.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+  }
+
+  #ma-quick-chips {
+    display: flex;
+    gap: 6px;
+    padding: 8px 14px;
+    overflow-x: auto;
+    background: rgba(15, 23, 42, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .ma-chip {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .ma-chip:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+
+  #ma-ai-controls {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.2);
+    gap: 8px;
+  }
+  #ma-ai-text {
+    flex: 1;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 12px;
+    padding: 10px 13px;
+    color: #ffffff;
+    font-size: 13.5px;
+    outline: none;
+  }
+  #ma-ai-text:focus { border-color: #38bdf8; }
+  .ma-icon-btn {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #38bdf8;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+  }
+  .ma-icon-btn:hover { background: #38bdf8; color: #090d16; }
+  #ma-ai-submit {
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 16px;
+    height: 38px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+</style>
+
+<button id="ma-ai-launcher" onclick="toggleMaWindow()">
+  <span class="ma-pulse-dot"></span>
+  <span>M.A AI CORE</span>
+</button>
+
+<div id="ma-ai-window">
+  <div id="ma-ai-top">
+    <div>
+      <span class="ma-brand-title">✦ M.A AI INTELLIGENCE</span>
+      <span class="ma-brand-sub">Powered by M.A Infotech Core • Protected</span>
+    </div>
+    <button id="ma-ai-close-btn" onclick="toggleMaWindow()">×</button>
+  </div>
+
+  <div id="ma-ai-feed">
+    <div class="ma-bubble-ai">வணக்கம்! நான் <b>M.A AI</b> — M.A Infotech Core நிறுவனத்தின் பிரத்யேக நுண்ணறிவு அமைப்பு. உங்களுக்கு என்ன உதவி வேண்டும்?</div>
+  </div>
+
+  <div id="ma-quick-chips">
+    <button class="ma-chip" onclick="quickAsk('M.A Infotech Core பற்றிச் சொல்')">🚀 About M.A Infotech</button>
+    <button class="ma-chip" onclick="quickAsk('என் பிசினஸுக்கு ஒரு ஐடியா கொடு')">💡 Business Idea</button>
+    <button class="ma-chip" onclick="quickAsk('ஒரு Python கோட் எழுதிக் கொடு')">💻 Code Help</button>
+  </div>
+
+  <div id="ma-ai-controls">
+    <button class="ma-icon-btn" id="ma-mic-btn" onclick="startMaVoice()" title="Voice Input">🎙️</button>
+    <input type="text" id="ma-ai-text" placeholder="கேள்வியை டைப் செய்யவும் அல்லது பேசவும்..." onkeypress="if(event.key==='Enter') triggerMaChat()" />
+    <button id="ma-ai-submit" onclick="triggerMaChat()">Send</button>
+  </div>
+</div>
+
+<script>
+  const MA_ENDPOINT = "https://m-a-ai-backend.onrender.com/chat";
+
+  function toggleMaWindow() {
+    const win = document.getElementById("ma-ai-window");
+    win.style.display = win.style.display === "flex" ? "none" : "flex";
+  }
+
+  function quickAsk(promptText) {
+    document.getElementById("ma-ai-text").value = promptText;
+    triggerMaChat();
+  }
+
+  function startMaVoice() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      alert("உங்கள் பிரவுசரில் குரல் வசதி (Voice Input) ஆதரிக்கப்படவில்லை.");
+      return;
+    }
+    const recognition = new SpeechRec();
+    recognition.lang = "ta-IN";
+    const micBtn = document.getElementById("ma-mic-btn");
+    micBtn.style.background = "#ef4444";
+    micBtn.style.color = "#fff";
+
+    recognition.onresult = (event) => {
+      document.getElementById("ma-ai-text").value = event.results[0][0].transcript;
+      micBtn.style.background = "";
+      micBtn.style.color = "";
+      triggerMaChat();
+    };
+    recognition.onerror = () => { micBtn.style.background = ""; micBtn.style.color = ""; };
+    recognition.start();
+  }
+
+  async function triggerMaChat() {
+    const input = document.getElementById("ma-ai-text");
+    const feed = document.getElementById("ma-ai-feed");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    feed.innerHTML += `<div class="ma-bubble-user">${msg}</div>`;
+    input.value = "";
+    feed.scrollTop = feed.scrollHeight;
+
+    const loadId = "ma-load-" + Date.now();
+    feed.innerHTML += `<div class="ma-bubble-ai" id="${loadId}">⚡ M.A AI Core செயலாக்குகிறது...</div>`;
+    feed.scrollTop = feed.scrollHeight;
+
+    try {
+      const response = await fetch(MA_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+      });
+      const result = await response.json();
+      document.getElementById(loadId).innerText = result.reply || "பதில் பெற முடியவில்லை.";
+    } catch (e) {
+      document.getElementById(loadId).innerText = "சர்வர் தயாராகிறது... 30 வினாடிகள் கழித்து மீண்டும் முயற்சிக்கவும்.";
+    }
+    feed.scrollTop = feed.scrollHeight;
+  }
+</script>
+<!-- M.A AI Ultra-Futuristic Signature Widget End -->
 </body>
 </html>
